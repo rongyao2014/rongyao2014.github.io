@@ -1,1 +1,249 @@
-BEDVISION
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEDVISION · 北店放送 2027改版</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.4;
+      color: #1e1e1e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 金色渐变导航栏 —— 完全还原参考图风格 */
+    .top-bar {
+      background: linear-gradient(135deg, #d8a319 0%, #f5d742 25%, #d8a319 50%, #f5d742 75%, #b8860b 100%);
+      padding: 8px 40px 8px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      border-bottom: 2px solid #b8860b;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo-img {
+      height: 52px;
+      width: auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      /* 保留图片透明背景，实际使用 logo1.png 时替换 */
+      display: block;
+    }
+
+    /* 如果没有实际logo图片，可以用一个视觉占位 — 但图片已经指定用 logo1.png */
+    .logo-img[src="logo1.png"] {
+      /* 只要图片存在就正常显示，否则浏览器显示alt */
+      background: transparent;
+    }
+
+    .home-link {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #ffffff;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .home-link:hover {
+      border-bottom-color: #ffffff;
+    }
+
+    .site-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    /* 主内容区域 —— 图片在左，文字在右，匹配参考图比例 */
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 40px 40px 48px;
+      gap: 70px;
+      flex-wrap: wrap;
+    }
+
+    /* 左侧图片卡片——带边框及阴影，类似参考图的相框效果 */
+    .image-card {
+      border: 1px solid #b0b0b0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.1);
+      background: #ffffff;
+      padding: 4px;
+      max-width: 580px;
+      width: 100%;
+      transition: box-shadow 0.2s;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* 保证图片填满卡片 */
+      object-fit: cover;
+    }
+
+    /* 右侧文字 —— 类似“2027改版！”的样式 */
+    .tagline {
+      font-size: 3rem;
+      font-weight: 400;
+      color: #222222;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      margin-top: 10px;
+    }
+
+    /* 为了与参考图一致，让文字区域垂直居中（在大屏幕上） */
+    .main-content {
+      min-height: calc(100vh - 80px); /* 减去导航栏高度，让内容区充满 */
+      align-items: center;
+    }
+
+    /* 右上角“中”语言标记（参考图右侧边缘的小标签，我们模拟一个类似的） */
+    .lang-tag {
+      position: fixed;
+      right: 20px;
+      bottom: 30%;
+      font-size: 1rem;
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      color: #333;
+      font-weight: 400;
+      opacity: 0.9;
+      pointer-events: none; /* 不干扰点击，仅装饰 */
+    }
+
+    .lang-tag span:first-child {
+      color: #e03a3a;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* 小屏适配 */
+    @media (max-width: 900px) {
+      .main-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+        padding: 30px 24px;
+      }
+
+      .tagline {
+        font-size: 2.4rem;
+        white-space: normal;
+      }
+
+      .site-title {
+        font-size: 1.5rem;
+      }
+
+      .logo-img {
+        height: 40px;
+      }
+
+      .lang-tag {
+        display: none;
+      }
+
+      .top-bar {
+        padding: 8px 20px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .logo-area {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .site-title {
+        font-size: 1.2rem;
+        white-space: normal;
+      }
+
+      .tagline {
+        font-size: 1.8rem;
+      }
+
+      .home-link {
+        font-size: 1rem;
+      }
+
+      .image-card {
+        max-width: 100%;
+      }
+    }
+
+    /* 图片占位说明： logo1.png 和 20271.png 需放在同目录 */
+    .note {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 8px;
+      font-style: italic;
+      display: none; /* 隐藏辅助注释，保持界面干净 */
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部金色导航栏 -->
+  <header class="top-bar">
+    <div class="logo-area">
+      <!-- 使用 logo1.png 作为徽标 -->
+      <img src="logo1.png" alt="BEDVISION 徽标" class="logo-img">
+      <a href="#" class="home-link">首页</a>
+    </div>
+    <div class="site-title">BEDVISION 北店放送</div>
+  </header>
+
+  <!-- 主内容区：左侧图片 右侧文字 -->
+  <main class="main-content">
+    <!-- 左侧大图 20271.png -->
+    <div class="image-card">
+      <img src="20271.png" alt="BED 北店放送 2027 主视觉">
+    </div>
+
+    <!-- 右侧文字：2027改版！ -->
+    <div class="tagline">2027改版！</div>
+  </main>
+
+  <!-- 模仿参考图右侧边缘的小语言标记（可选装饰） -->
+  <div class="lang-tag" aria-hidden="true">
+    <span>S</span> 中
+  </div>
+
+  <!-- 如果图片未加载，alt 文字会显示，但不影响整体布局 -->
+</body>
+</html>
