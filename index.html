@@ -21,7 +21,7 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: all 0.3s ease;
+      transition: background 0.3s ease;
     }
 
     /* ===== 全局居中容器 ===== */
@@ -32,7 +32,7 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      transition: all 0.5s ease;
+      transition: transform 0.5s ease;
     }
 
     /* 顶部金色渐变导航栏 */
@@ -230,29 +230,30 @@
     .anim-footer { opacity: 0; animation: slideUpFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards; }
 
     /* ============================================================
-       赛博崩坏模式（仅当 body 拥有 chaos-mode 时生效）
+       赛博崩坏模式（持续性动画）
        ============================================================ */
     body.chaos-mode {
       overflow: hidden !important;
       background: #111 !important;
+      animation: bgFlash 0.5s infinite alternate !important;
     }
     body.chaos-mode .container {
-      transform: scale(1.5) rotate(2deg) !important;
+      animation: chaosShake 0.2s infinite alternate !important;
       filter: hue-rotate(180deg) contrast(1.5) !important;
-      transition: all 0.1s ease !important;
     }
     body.chaos-mode .top-bar {
       background: repeating-linear-gradient(45deg, #f00, #f00 10px, #00f 10px, #00f 20px) !important;
-      transform: scale(1.2) !important;
+      animation: borderFlash 0.3s infinite alternate !important;
       border-color: yellow !important;
     }
     body.chaos-mode .site-title {
       font-size: 5rem !important;
       color: #00ff00 !important;
       text-shadow: 4px 4px 0 #ff00ff !important;
+      animation: textFly 1s infinite linear alternate !important;
     }
     body.chaos-mode .image-card {
-      animation: flying 3s infinite linear alternate !important;
+      animation: imageFly 2s infinite linear alternate !important;
       border-color: lime !important;
     }
     body.chaos-mode .tagline {
@@ -260,25 +261,27 @@
       color: #ff00ff !important;
       transform: rotate(-15deg) !important;
       text-shadow: 5px 5px 0 #00ffff !important;
+      animation: taglineGlitch 0.4s infinite alternate !important;
     }
     body.chaos-mode .account-card {
-      transform: rotate(45deg) scale(2) !important;
+      animation: cardSpin 1.5s infinite linear alternate !important;
       background: repeating-linear-gradient(90deg, #ff0000, #ff0000 20px, #0000ff 20px, #0000ff 40px) !important;
     }
     body.chaos-mode .social-btn {
       font-size: 3rem !important;
       border-radius: 0 !important;
-      transform: skewX(-20deg) !important;
+      animation: btnSkew 0.3s infinite alternate !important;
     }
     body.chaos-mode .friends-section {
       position: fixed !important;
       top: 10% !important;
       left: 10% !important;
       z-index: 9999 !important;
-      transform: scale(1.8) rotate(-10deg) !important;
+      animation: friendsFly 1.2s infinite linear alternate !important;
     }
     body.chaos-mode .footer {
       background: #ff00ff !important;
+      animation: footerFlash 0.3s infinite alternate !important;
     }
     body.chaos-mode .footer-content {
       font-size: 2rem !important;
@@ -291,14 +294,56 @@
       transform: translate(-50%, -50%) scale(3);
       z-index: 10000;
       box-shadow: 0 0 50px red;
+      animation: btnFlash 0.2s infinite alternate !important;
     }
 
-    @keyframes flying {
+    /* 关键帧动画定义 */
+    @keyframes bgFlash {
+      0% { background: #111; }
+      100% { background: #300; }
+    }
+    @keyframes chaosShake {
+      0% { transform: scale(1.2) rotate(1deg); }
+      100% { transform: scale(1.25) rotate(-1deg); }
+    }
+    @keyframes borderFlash {
+      0% { border-color: yellow; }
+      100% { border-color: cyan; }
+    }
+    @keyframes textFly {
       0% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(200px, -100px) rotate(10deg); }
-      50% { transform: translate(-100px, 200px) rotate(-10deg); }
-      75% { transform: translate(100px, 100px) rotate(5deg); }
-      100% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(100px, 50px) rotate(10deg); }
+    }
+    @keyframes imageFly {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(200px, -100px) rotate(10deg) scale(1.1); }
+      50% { transform: translate(-100px, 200px) rotate(-10deg) scale(0.9); }
+      75% { transform: translate(100px, 100px) rotate(5deg) scale(1.2); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes taglineGlitch {
+      0% { transform: rotate(-15deg) skewX(0deg); opacity: 1; }
+      100% { transform: rotate(-10deg) skewX(20deg); opacity: 0.8; }
+    }
+    @keyframes cardSpin {
+      0% { transform: rotate(0deg) scale(2); }
+      100% { transform: rotate(360deg) scale(2.2); }
+    }
+    @keyframes btnSkew {
+      0% { transform: skewX(-20deg); }
+      100% { transform: skewX(20deg); }
+    }
+    @keyframes friendsFly {
+      0% { transform: scale(1.8) rotate(-10deg) translate(0, 0); }
+      100% { transform: scale(2) rotate(10deg) translate(300px, -200px); }
+    }
+    @keyframes footerFlash {
+      0% { background: #ff00ff; }
+      100% { background: #00ffff; }
+    }
+    @keyframes btnFlash {
+      0% { background: #ff0000; transform: translate(-50%, -50%) scale(3); }
+      100% { background: #ffff00; transform: translate(-50%, -50%) scale(3.5); }
     }
 
     /* ===== 小屏适配 ===== */
